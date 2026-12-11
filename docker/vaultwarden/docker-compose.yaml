@@ -5,7 +5,7 @@ services:
     restart: always
     environment:
       - SIGNUPS_ALLOWED=false
-      - DOMAIN=https://warden.kacper-nxn.pl
+      - DOMAIN=https://warden.kacper-gs.pl
       - I_REALLY_WANT_VOLATILE_STORAGE=false
     volumes:
       - vaultwarden_data:/data

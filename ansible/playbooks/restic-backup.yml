@@ -80,7 +80,7 @@
         name: "restic backup"
         user: root
         minute: "0"
-        hour: "2"
+        hour: "7"
         day: "*"
         month: "*"
         weekday: "*"

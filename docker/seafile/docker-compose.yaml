@@ -28,8 +28,8 @@ services:
     environment:
       DB_HOST: db
       SEAFILE_SERVER_LETSENCRYPT: "false"
-      SERVICE_URL: "http://seafile.kacper-nxn.pl"
-      FILE_SERVER_ROOT: "http://seafile.kacper-nxn.pl/seafhttp"
+      SERVICE_URL: "http://seafile.kacper-gs.pl"
+      FILE_SERVER_ROOT: "http://seafile.kacper-gs.pl/seafhttp"
     depends_on:
       - db
       - memcached

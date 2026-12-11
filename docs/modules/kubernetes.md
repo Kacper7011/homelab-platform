@@ -72,7 +72,7 @@ Music streaming service exposed through the Cloudflare Tunnel. Uses the `Recreat
 | `pvc.yaml` | PersistentVolumeClaim | 5 Gi, `local-path` storage class |
 | `deployment.yaml` | Deployment | 1 replica, mounts PVC + host path `/srv/music/library` |
 | `service.yaml` | Service | ClusterIP, port 4533 |
-| `ingress.yaml` | Ingress | Traefik, routes `music.kacper-nxn.pl → navidrome-svc:4533` |
+| `ingress.yaml` | Ingress | Traefik, routes `music.kacper-gs.pl → navidrome-svc:4533` |
 
 ```bash
 kubectl apply -f kubernetes/manifests/navidrome/

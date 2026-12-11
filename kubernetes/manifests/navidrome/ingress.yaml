@@ -7,7 +7,7 @@ metadata:
     traefik.ingress.kubernetes.io/router.entrypoints: web
 spec:
   rules:
-  - host: music.kacper-nxn.pl
+  - host: music.kacper-gs.pl
     http:
       paths:
       - pathType: Prefix

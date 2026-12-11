@@ -64,17 +64,17 @@
 
 - Development:
     - Forgejo:
-        href: https://forgejo.kacper-nxn.pl
+        href: https://forgejo.kacper-gs.pl
         description: Git Hosting
         icon: forgejo.svg
         widget:
           type: gitea
-          url: https://forgejo.kacper-nxn.pl
+          url: https://forgejo.kacper-gs.pl
           key: "{{HOMEPAGE_VAR_FORGEJO_API_TOKEN}}"
 
 - Storage & Sync:
     - Seafile:
-        href: https://seafile.kacper-nxn.pl
+        href: https://seafile.kacper-gs.pl
         description: File Storage
         icon: seafile.svg
 
@@ -85,12 +85,12 @@
 
 - Media:
     - Navidrome:
-        href: https://music.kacper-nxn.pl
+        href: https://music.kacper-gs.pl
         description: Music Server
         icon: navidrome.svg
 
 - Security:
     - Vaultwarden:
-        href: https://warden.kacper-nxn.pl
+        href: https://warden.kacper-gs.pl
         description: Password Manager
         icon: vaultwarden.svg

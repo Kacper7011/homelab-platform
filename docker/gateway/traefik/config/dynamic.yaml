@@ -2,14 +2,14 @@ http:
   routers:
     # Router: Navidrome
     navidrome:
-      rule: "Host(`music.kacper-nxn.pl`)"
+      rule: "Host(`music.kacper-gs.pl`)"
       entryPoints:
         - web
       service: navidrome-svc
 
     # Router: Seafile
     seafile:
-      rule: "Host(`seafile.kacper-nxn.pl`)"
+      rule: "Host(`seafile.kacper-gs.pl`)"
       entryPoints:
         - web
       service: seafile-svc
@@ -18,13 +18,13 @@ http:
 
     # Router: Vaultwarden
     vaultwarden:
-      rule: "Host(`warden.kacper-nxn.pl`)"
+      rule: "Host(`warden.kacper-gs.pl`)"
       entryPoints:
         - web
       service: vaultwarden-svc
 
     forgejo:
-      rule: "Host(`forgejo.kacper-nxn.pl`)"
+      rule: "Host(`forgejo.kacper-gs.pl`)"
       entryPoints:
         - web
       service: forgejo-svc

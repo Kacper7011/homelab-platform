@@ -17,7 +17,7 @@ services:
       - ./traefik/config:/etc/traefik/config:ro
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.traefik-dashboard.rule=Host(`traefik.kacper-nxn.pl`)"
+      - "traefik.http.routers.traefik-dashboard.rule=Host(`traefik.kacper-gs.pl`)"
       - "traefik.http.routers.traefik-dashboard.entrypoints=web"
       - "traefik.http.routers.traefik-dashboard.service=api@internal"
 
