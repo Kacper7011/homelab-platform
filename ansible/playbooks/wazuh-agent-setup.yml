@@ -1,0 +1,80 @@
+- name: Deploy Wazuh agent
+  hosts: wazuh_agents
+  become: true
+
+  vars:
+    # Must not be newer than the manager version
+    wazuh_agent_version: "4.14.11-1"
+
+  tasks:
+    - name: Check that manager IP is set
+      ansible.builtin.assert:
+        that: wazuh_manager_ip is match('^[0-9]+(\.[0-9]+){3}$')
+        fail_msg: "Set wazuh_manager_ip in inventories/wazuh.yml"
+
+    - name: Check connection to the manager
+      ansible.builtin.wait_for:
+        host: "{{ wazuh_manager_ip }}"
+        port: "{{ item }}"
+        timeout: 5
+      loop: [1514, 1515]
+
+    # rsyslog provides /var/log/auth.log and /var/log/syslog
+    - name: Install prerequisites
+      ansible.builtin.apt:
+        name:
+          - ca-certificates
+          - rsyslog
+        state: present
+        update_cache: true
+        cache_valid_time: 300
+
+    - name: Add Wazuh GPG key
+      ansible.builtin.get_url:
+        url: https://packages.wazuh.com/key/GPG-KEY-WAZUH
+        dest: /usr/share/keyrings/wazuh.asc
+        mode: '0644'
+
+    - name: Add Wazuh repository
+      ansible.builtin.copy:
+        dest: /etc/apt/sources.list.d/wazuh.list
+        content: |
+          deb [signed-by=/usr/share/keyrings/wazuh.asc] https://packages.wazuh.com/4.x/apt/ stable main
+        mode: '0644'
+      register: wazuh_repo
+
+    - name: Update apt cache after adding repository
+      ansible.builtin.apt:
+        update_cache: true
+      when: wazuh_repo is changed
+
+    # These variables are used only during the first installation
+    - name: Install Wazuh agent
+      ansible.builtin.apt:
+        name: "wazuh-agent={{ wazuh_agent_version }}"
+        state: present
+        allow_change_held_packages: true
+      environment:
+        WAZUH_MANAGER: "{{ wazuh_manager_ip }}"
+        WAZUH_AGENT_GROUP: "{{ wazuh_agent_group }}"
+        WAZUH_AGENT_NAME: "{{ inventory_hostname }}"
+
+    - name: Hold Wazuh agent version
+      ansible.builtin.dpkg_selections:
+        name: wazuh-agent
+        selection: hold
+
+    - name: Enable and start Wazuh agent
+      ansible.builtin.systemd:
+        name: wazuh-agent
+        state: started
+        enabled: true
+        daemon_reload: true
+
+    - name: Wait until agent is connected
+      ansible.builtin.command: grep ^status /var/ossec/var/run/wazuh-agentd.state
+      register: agent_state
+      until: "'connected' in agent_state.stdout.split(\"'\")"
+      retries: 12
+      delay: 5
+      changed_when: false

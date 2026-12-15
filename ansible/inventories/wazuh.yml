@@ -1,0 +1,56 @@
+all:
+  children:
+    wazuh_agents:
+      vars:
+        # IP of the prox-wazuh VM
+        wazuh_manager_ip: "10.10.10.201"
+        ansible_user: "{{ lookup('community.hashi_vault.hashi_vault', 'secret/data/ansible/users').sys_user.username }}"
+        ansible_become_password: "{{ lookup('community.hashi_vault.hashi_vault', 'secret/data/ansible/users').sys_user.password }}"
+      children:
+        wazuh_proxmox:
+          vars:
+            ansible_user: root
+            wazuh_agent_group: proxmox
+          hosts:
+            pve01:
+              ansible_host: 10.10.10.31
+            pve02:
+              ansible_host: 10.10.10.32
+            pve03:
+              ansible_host: 10.10.10.33
+
+        wazuh_docker:
+          vars:
+            wazuh_agent_group: docker
+          hosts:
+            prox-services:
+              ansible_host: 10.10.10.115
+            prox-monitoring:
+              ansible_host: 10.10.10.107
+
+        wazuh_k3s:
+          vars:
+            wazuh_agent_group: k3s
+          hosts:
+            k3s-control-plane:
+              ansible_host: 10.10.10.106
+
+        wazuh_critical:
+          vars:
+            wazuh_agent_group: critical
+          hosts:
+            prox-vault:
+              ansible_host: 10.10.10.216
+            prox-management:
+              ansible_host: 10.10.10.121
+
+        wazuh_infra:
+          vars:
+            wazuh_agent_group: infra
+          hosts:
+            prox-adguard-master:
+              ansible_host: 10.10.10.50
+            prox-adguard-backup:
+              ansible_host: 10.10.10.55
+            prox-tailscale:
+              ansible_host: 10.10.10.70
